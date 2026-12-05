@@ -8,22 +8,24 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <link rel="stylesheet" href="assets/css/map.css">
     <script src="https://cdn.jsdelivr.net/npm/vue"></script>
+    <link rel='icon' href='assets/image/icon.png'>
 </head>
-<body>
+<body id='app'>
     <header>
-        <h1>Trouve ton jus</h1>
+        <div id='logo'><img src='assets/image/icon.png'></div>
+        <h1>TROUVE TON JUS</h1>
+        <div id='pseudo'>Pseudo</div>   
     </header>
-    <body>
-        <div id='map'></div>
-        <div id='indices_inventaire'>
-            <div id='indices'>
-                <h2>Indices</h2>
-            </div>
-            <div id='inventaire'>
-                <h2>inventaire</h2>
-            </div>
+    <div id='map'></div>
+    <div id='indices_inventaire'>
+        <div id='indices'>
+            <h2>Indices</h2>
         </div>
-    </body>
+        <div id='inventaire'>
+            <h2>Inventaire</h2>
+
+        </div>
+    </div>
 
     <script src="assets/js/map.js"></script>
 </body>
