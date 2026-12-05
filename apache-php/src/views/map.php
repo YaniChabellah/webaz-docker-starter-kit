@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Titre du jeu</title>
+    <title>Trouve ton jus</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <link rel="stylesheet" href="assets/css/map.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue"></script>
 </head>
 <body>
     <header>
-        <h1>Notre super jeu</h1>
+        <h1>Trouve ton jus</h1>
     </header>
     <body>
         <div id='map'></div>
         <div id='indices_inventaire'>
-
+            <div id='indices'>
+                <h2>Indices</h2>
+            </div>
+            <div id='inventaire'>
+                <h2>inventaire</h2>
+            </div>
         </div>
     </body>
 
