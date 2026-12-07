@@ -5,7 +5,11 @@ declare(strict_types=1);
 require_once 'flight/Flight.php';
 
 Flight::route('/', function() {
-    Flight::render('accueil');
+    if (isset($_SESSION['user'])){
+        Flight::render('connexion');
+    }else{
+        Flight::render('accueil');
+    }
 });
 
 Flight::route('/map', function(){
