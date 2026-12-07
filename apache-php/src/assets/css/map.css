@@ -23,7 +23,7 @@ header{
 #map{
     grid-column: 1;
     grid-row : 2;
-    background:green;
+    background:#285f2a;
 }
 
 #indices_inventaire{

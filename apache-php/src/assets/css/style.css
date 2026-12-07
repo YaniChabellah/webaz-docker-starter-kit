@@ -1,0 +1,30 @@
+body{
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) minmax(0,9fr);
+    margin: 0;
+    height: 100vh;
+}
+
+header{
+    background-color: #3B903F;
+    grid-column: 1/3;
+    grid-row:1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between; 
+}
+
+main{
+    background-color :#285f2a; 
+    grid-column:1; 
+    grid-row:2;
+}
+
+#logo{
+    height:100%;
+}
+img{
+    height: 100%;
+}
