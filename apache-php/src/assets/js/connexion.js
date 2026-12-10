@@ -20,7 +20,7 @@ Vue.createApp({
             ).then(
                 json =>{
                     if (json.length ===1){
-                        window.location.replace("");
+                        window.location.replace("http://localhost:1234");
                     }else{
                         alert("Connexion echouée ...");
                     }

@@ -1,0 +1,24 @@
+Merci d'avoir trouver le fichier et de le lire. C'est très gentil de ta part. 
+
+Tes missions : 
+- Réflechir aux objet, leurs indices et le leur lieu. Chaque type d'objet defini dans le sujet a été créé. Tu peux donc les utiliser pour faire tes choix.
+    Ils sont implementer dans /assests/js/objets.js. 
+    Lis le histoire de voir un peu comment ca marche
+    Ensuite, renseigne tes enigmes, j'ai fait des exemple dans assets/objets.js  
+- Gérer la creation d'un compte. Il suffit juste de suivre les instruction : 
+    - Creation du form
+    - Envoie des info du form au serveur par fetch 
+    - Le serveur regarde si le pseudo n'est pas deja pris
+    - S'il n'est pas pris :
+        -> alors on ajoute les nouveaux identifiant à la bdd users 
+        -> On alerte que le compte à bien été créé. 
+    - Sinon : 
+        -> Alerter l'utilisateur que c'est déjà pris malheureusement ...
+    - Sur la page de cration de compte, il faut aussi un lien pour retourner à la page de connexion
+    - Réutilise la même structure et le meme css que la page d'accueil et de connexion 
+
+Au fait, t'as déjà un compte si tu veux essayer : 
+-> id : Nohann
+-> mdp : Valpom
+
+ou sinon regarde direct dans la bdd mdrrr

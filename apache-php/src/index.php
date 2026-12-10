@@ -28,9 +28,8 @@ Flight::route('POST /connexion', function () {
     $pseudo = $_POST['pseudo']; 
     $mdp = $_POST['mdp']; 
     
-    $sql = "SELECT * FROM users WHERE pseudo='$pseudo' AND mdp='$mdp'";
     //echo $sql;
-    $query = pg_query($link, $sql);
+    $query = pg_query_params($link ,"SELECT * FROM users WHERE pseudo=$1 AND mdp=$2",[ $pseudo, $mdp ]);
     $results = pg_fetch_all($query);
     if(sizeof($results)===1){
         //echo 'connexion reussie';
@@ -43,7 +42,8 @@ Flight::route('POST /connexion', function () {
 
 Flight::route('/deconnexion', function(){
     $_SESSION=[]; 
-    Flight::render('connexion');
+    header("Location: http://localhost:1234");
+    exit;
 });
 
 Flight::route('/objets', function(){
