@@ -1,0 +1,10 @@
+{
+    "id":1, 
+    "suivant":[2],
+    "type":"simple" ,
+    "nom":"Nom", 
+    "indice":"Cet indice est cool", 
+    "icon":"assets/image/test.jpg",
+    "coordonnees":[48,5],
+    "min_zoom":0
+}

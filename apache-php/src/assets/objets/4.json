@@ -1,0 +1,12 @@
+{
+    "id":4, 
+    "suivant":false,
+    "type":"bloqueParCode",
+    "nom":"Nom", 
+    "indice":"Cet indice est cool", 
+    "icon":"assets/image/test.jpg",
+    "coordonnees":[48,5],
+    "min_zoom":0, 
+    "code":"1234", 
+    "idBloque":5
+}

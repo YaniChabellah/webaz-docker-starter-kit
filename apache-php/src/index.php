@@ -1,36 +1,64 @@
 <?php
 
 declare(strict_types=1);
+session_start();
 
 require_once 'flight/Flight.php';
+require_once 'bdd.php';
 
 Flight::route('/', function() {
-    if (isset($_SESSION['user'])){
-        Flight::render('connexion');
-    }else{
+    if (isset($_SESSION['pseudo'])){
         Flight::render('accueil');
+    }else{
+        Flight::render('connexion');
     }
 });
 
 Flight::route('/map', function(){
-    Flight::render('map');
+    if(isset($_SESSION['pseudo'])){
+        Flight::render('map');
+    }else{
+        Flight::render('connexion');
+    }
+    
 });
 
-Flight::route('/test-db', function () {
-    $host = 'db';
-    $port = 5432;
-    $dbname = 'mydb';
-    $user = 'postgres';
-    $pass = 'postgres';
-
-    // Connexion BDD
-    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
-
-    $sql = "SELECT * FROM points";
+Flight::route('POST /connexion', function () {
+    $link = Flight::get('db'); 
+    $pseudo = $_POST['pseudo']; 
+    $mdp = $_POST['mdp']; 
+    
+    $sql = "SELECT * FROM users WHERE pseudo='$pseudo' AND mdp='$mdp'";
+    //echo $sql;
     $query = pg_query($link, $sql);
     $results = pg_fetch_all($query);
-    Flight::json($results);
+    if(sizeof($results)===1){
+        //echo 'connexion reussie';
+        $_SESSION['pseudo']=$pseudo;
+        Flight::json([$pseudo]);
+    }else{
+        Flight::json([]);
+    }
 });
+
+Flight::route('/deconnexion', function(){
+    $_SESSION=[]; 
+    Flight::render('connexion');
+});
+
+Flight::route('/objets', function(){
+    if(isset($_GET['id'])){
+        $id = $_GET['id'];
+        $json = file_get_contents("assets/objets/$id.json");
+        $objet = json_decode($json, true);
+        Flight::json([$objet]);
+    }else{
+        $json = file_get_contents("assets/objets/1.json");
+        $objet = json_decode($json, true);
+        Flight::json([$objet]);
+    }
+});
+
 
 Flight::start();
 
