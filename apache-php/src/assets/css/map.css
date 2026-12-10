@@ -33,12 +33,21 @@ header{
     background:#285f2a;
     display: grid; 
     grid-template-columns: 1fr;
-    grid-template-rows : 1fr 1fr; 
+    grid-template-rows : minmax(0, 1fr) minmax(0,10fr) minmax(0,10fr); 
 }
-
-#indices{
+#form_triche{
+    color: white;
     grid-column: 1; 
     grid-row:1; 
+    margin : 10px; 
+    display:flex; 
+    flex-direction: row;
+    justify-content: space-between;
+}
+ 
+#indices{
+    grid-column: 1; 
+    grid-row:2; 
     margin : 10px; 
     background:rgb(255, 243, 211);
     border : solid #3B903F 3px;
@@ -47,7 +56,7 @@ header{
 
 #inventaire{
     grid-column: 1; 
-    grid-row:2; 
+    grid-row:3; 
     margin : 10px; 
     border : solid #3B903F 3px;
     background:rgb(255, 243, 211);

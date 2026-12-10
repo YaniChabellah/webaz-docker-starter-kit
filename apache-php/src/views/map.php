@@ -14,16 +14,24 @@
     <header>
         <div id='logo'><img src='assets/image/icon.png'></div>
         <h1>TROUVE TON JUS</h1>
-        <div id='pseudo'>Pseudo</div>   
+        <div id='pseudo'><?php echo $_SESSION['pseudo']?></div> 
     </header>
     <div id='map'></div>
     <div id='indices_inventaire'>
+        <div id='triche'>
+            <form id ='form_triche' action='' ><p> Triche</p> <p><input name='triche' v-model='triche' type='checkbox'></p></form>
+        </div>
         <div id='indices'>
             <h2>Indices</h2>
+            <ul id='indices'>
+                <li v-for='item in objets'>{{item.indice}}</li>
+            </ul>
         </div>
         <div id='inventaire'>
             <h2>Inventaire</h2>
-
+            <ul id="inventaire">
+                <li v-for='item in inventaire'><img v-bind:src="item.urlIcon"></li>
+            </ul>
         </div>
     </div>
 

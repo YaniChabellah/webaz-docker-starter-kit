@@ -4,6 +4,7 @@ body{
     grid-template-rows: minmax(0,1fr) minmax(0,9fr);
     margin: 0;
     height: 100vh;
+    color: white;
 }
 
 header{
@@ -14,12 +15,38 @@ header{
     flex-direction: row;
     align-items: center;
     justify-content: space-between; 
+    padding : 10px;
 }
 
 main{
     background-color :#285f2a; 
     grid-column:1; 
     grid-row:2;
+    display: grid; 
+    grid-template-columns : minmax(0,2fr) minmax(0,1fr); 
+    grid-template-rows: minmax(1fr);
+}
+a{
+    color: white;
+}
+
+
+#connexion{
+    grid-column: 1;
+    grid-row:1;
+    display:flex; 
+    justify-content: center;
+    align-items: center;
+
+}
+
+#wall_of_fame{
+    grid-column: 2;
+    grid-row:1;
+    background-color: #355b36;
+}
+#wall_of_fame h2{
+    text-align: center;
 }
 
 #logo{
@@ -27,4 +54,12 @@ main{
 }
 img{
     height: 100%;
+}
+
+#form{
+    background-color:#355b36; 
+    border : white solid 3px;
+    padding : 10px; 
+    border-radius: 10%;
+    text-align: center;
 }
