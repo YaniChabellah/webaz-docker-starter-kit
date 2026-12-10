@@ -47,17 +47,16 @@ Flight::route('/deconnexion', function(){
 });
 
 Flight::route('/objets', function(){
-    $objet = [
-        'id'=>1, 
-        'suivant'=>2,
-        'type'=>'simple' ,
-        'nom'=>'Nom', 
-        'indice'=>'Cet indice est cool', 
-        'icon'=>'assets/image/test.jpg',
-        'coordonnees'=>([48,5]),
-        'min_zoom'=>0
-        ];
-    Flight::json([$objet]);
+    if(isset($_GET['id'])){
+        $id = $_GET['id'];
+        $json = file_get_contents("assets/objets/$id.json");
+        $objet = json_decode($json, true);
+        Flight::json([$objet]);
+    }else{
+        $json = file_get_contents("assets/objets/1.json");
+        $objet = json_decode($json, true);
+        Flight::json([$objet]);
+    }
 });
 
 

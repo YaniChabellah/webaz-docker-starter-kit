@@ -34,7 +34,7 @@
             </ul>
         </div>
     </div>
-
+    <script src="assets/js/objets.js"></script>
     <script src="assets/js/map.js"></script>
 </body>
 </html>
