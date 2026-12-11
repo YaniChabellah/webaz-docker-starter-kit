@@ -1,6 +1,6 @@
 function createObjet(description){
     var type = description["type"];
-
+    console.log(type);
     if(type==="simple"){
         return new Objets(description);
     }else if(type==="code"){
@@ -37,10 +37,13 @@ class Objets{
             iconSize: [38, 38]
         });
         //Il faut aussi faire l'ajout de l'objet à la couche objet
-        this.marker = L.addData(this.coordonnees, { icon: this.icon });        
+        this.marker = this.marker = L.geoJSON(this.coordonnees, {  
+            pointToLayer: (feature, latlng) => L.marker(latlng, { icon: this.icon })
+        });        
         objetsLayer.addLayer(this.marker); 
         this.marker.on("click",()=>this.onClick()); 
         objets.push(this);
+        console.log("Marker placé");
     }
     supLObjet(){
         var i = objets.findIndex(e=>e===this); 
@@ -53,11 +56,13 @@ class Objets{
     callNext(){
         if(this.fin){
             alert("Partie terminée");
-        }else if(this.suivant != null){
+        }else if(this.suivant !== null){
             console.log("On appelle les suivant")
             this.suivant.forEach(id =>{
                 createObjetById(id);
             });
+        }else{
+            console.log("Il n'y pas d'objet apres ca");
         }
     }
     onClick(){
@@ -65,6 +70,7 @@ class Objets{
         objetsLayer.removeLayer(this.marker); 
         this.supLObjet();
         this.callNext(); 
+        console.log("Nouvel objet cree");
     }
 }
 
