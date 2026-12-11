@@ -19,7 +19,7 @@
     <div id='map'></div>
     <div id='indices_inventaire'>
         <div id='triche'>
-            <form id ='form_triche' action='' ><p> Triche</p> <p><input name='triche' v-model='triche' type='checkbox'></p></form>
+            <form id ='form_triche' action=''><p> Triche</p> <p><input name='triche' v-model='triche' type='checkbox' @click="tricher"></p></form>
         </div>
         <div id='indices'>
             <h2>Indices</h2>
