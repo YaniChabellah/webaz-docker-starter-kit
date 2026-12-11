@@ -9,4 +9,4 @@ Vue.createApp({
     methods : {
         
     }
-}).mount('#indices_inventaire');
+}).mount('#wall_of_fame');
