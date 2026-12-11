@@ -2,7 +2,7 @@
 var map = L.map('map').setView([48,2],5);
 
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
+    maxZoom: 19, 
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
@@ -20,8 +20,8 @@ function commencer(){
         });
     });
 }
-l = [1,2,3];
 
+aTricher=false;
 //Gestion de la pages
 Vue.createApp({
     data() {
@@ -34,10 +34,17 @@ Vue.createApp({
         };
     },
     computed: {
+        tricher(){
+            if(this.triche){
+                if(!aTricher){
+                    aTricher = true; 
+                    alert("Vous venez d'activer le mode triche, votre score ne sera pas comtablilisé.");
+                }
+            }
+        }
     },
     methods : {
     }
 }).mount('#indices_inventaire');
 
 commencer(); 
-console.log(objets)

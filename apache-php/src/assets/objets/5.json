@@ -8,5 +8,6 @@
     "coordonnees":[48,5],
     "min_zoom":0, 
     "code":"1234", 
-    "idBloque":5
+    "idBloque":5,
+    "fin" : false
 }

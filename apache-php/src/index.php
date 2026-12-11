@@ -46,15 +46,22 @@ Flight::route('/deconnexion', function(){
     exit;
 });
 
-Flight::route('/objets', function(){
+Flight::route('GET /objets', function(){
     if(isset($_GET['id'])){
+        $link = Flight::get('db');
         $id = $_GET['id'];
         $json = file_get_contents("assets/objets/$id.json");
         $objet = json_decode($json, true);
         Flight::json([$objet]);
     }else{
+        $link = Flight::get('db');
+        $query = pg_query_params($link ,"SELECT id, suivant, type, nom, indice, icon,
+        ST_AsGeoJSON(coordonnees)::json AS coordonnees,
+        min_zoom, code, id_bloque, fin  FROM objets WHERE id=1",[]);
+        $results = pg_fetch_all($query);
         $json = file_get_contents("assets/objets/1.json");
         $objet = json_decode($json, true);
+        //print_r($objet);
         Flight::json([$objet]);
     }
 });

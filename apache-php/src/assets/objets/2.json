@@ -7,5 +7,6 @@
     "icon":"assets/image/test.jpg",
     "coordonnees":[48,5],
     "min_zoom":0, 
-    "idBloque":3
+    "idBloque":3,
+    "fin" : false
 }

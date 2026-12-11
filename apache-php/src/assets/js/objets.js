@@ -31,12 +31,13 @@ class Objets{
         this.coordonnees=description['coordonnees']; 
         this.min_zoom = description['min_zoom']; 
         this.urlIcon = description['icon'];
+        this.fin = description['fin'];
         this.icon = L.icon({
             iconUrl:this.urlIcon, 
             iconSize: [38, 38]
         });
         //Il faut aussi faire l'ajout de l'objet à la couche objet
-        this.marker = L.marker(this.coordonnees, { icon: this.icon });        
+        this.marker = L.addData(this.coordonnees, { icon: this.icon });        
         objetsLayer.addLayer(this.marker); 
         this.marker.on("click",()=>this.onClick()); 
         objets.push(this);
@@ -50,13 +51,13 @@ class Objets{
         inventaire.push(this);
     }
     callNext(){
-        if(this.suivant){
+        if(this.fin){
+            alert("Partie terminée");
+        }else if(this.suivant != null){
             console.log("On appelle les suivant")
             this.suivant.forEach(id =>{
                 createObjetById(id);
             });
-        }else if(this.suivant !== null){
-            alert('Partie terminée');
         }
     }
     onClick(){
@@ -85,13 +86,13 @@ class ObjetCode extends Objets{
 class ObjetBloque extends Objets{
     constructor(description){
         super(description);
-        this.idBloque=description['idBloque'];
+        this.id_bloque=description['id_bloque'];
         this.bloqueurAfficher = false
     }
     peutEtreDebloquer(){
         var peut = false;
         inventaire.forEach(obj=>{
-            peut = peut || obj.id===this.idBloque;
+            peut = peut || obj.id===this.id_bloque;
         });
         return peut
     }
@@ -100,7 +101,7 @@ class ObjetBloque extends Objets{
             super.onClick();
         }else if(!this.bloqueurAfficher){
             this.bloqueurAfficher=true; 
-            createObjetById(this.idBloque);
+            createObjetById(this.id_bloque);
         }
     }
 }
@@ -120,7 +121,7 @@ class ObjetBloqueParCode extends ObjetBloque{
             }
         }else if(!this.bloqueurAfficher){
             this.bloqueurAfficher=true; 
-            createObjetById(this.idBloque);
+            createObjetById(this.id_bloque);
         }else{
             alert("Vous devez trouver le code avant ... Suivez les indices.")
         }
