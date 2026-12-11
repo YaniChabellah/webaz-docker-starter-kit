@@ -8,6 +8,11 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 var objetsLayer = L.layerGroup().addTo(map);
 
+var heat_map = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
+    layers: 'objets', 
+    format: 'image/png',
+    transparent: true
+})
 //Création des objets
 
 var inventaire = Vue.reactive([]); 
@@ -40,6 +45,9 @@ Vue.createApp({
                     aTricher = true; 
                     alert("Vous venez d'activer le mode triche, votre score ne sera pas comtablilisé.");
                 }
+                heat_map.addTo(map);
+            }else{
+                map.removeLayer(heat_map);
             }
         }
     },
