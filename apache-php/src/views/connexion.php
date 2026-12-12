@@ -14,7 +14,7 @@
         <h1>TROUVE TON JUS</h1> 
         <div><p>Connectez-vous</p></div>    
     </header>
-    <main>
+    <main> 
         <div id='connexion'>
             <div id='form'>
                 <h2>Connexion </h2>
@@ -23,14 +23,15 @@
                     <p><label> Mot de passe : <input v-model='mdp' name='mdp'></label></p>
                     <p><button>Connexion</button></p>
                 </form>
-                <a href='nouveau_compte'>Créer un compte</a>
+                <a href='creer_compte'>Créer un compte</a>
             </div>
         </div>
         </div>
         <div id='wall_of_fame'>
             <h2>WALL OF FAME</h2>
             <ol id='classement'>
-                <li v-for='score in wall_of_fame'><p>{{score[0]}}</p><p>{{score[1]}}</p></li>
+                <li id="entete_wall_of_fame"><p>Pseudo</p><p>Score</p></li>
+                <li v-for='partie in wall_of_fame'><p>{{partie['pseudo']}}</p><p>{{partie['score']}}</p></li>
             </ol>
         </div>
     </main>

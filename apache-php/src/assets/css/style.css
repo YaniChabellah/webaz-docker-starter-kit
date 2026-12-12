@@ -31,7 +31,7 @@ a{
 }
 
 
-#connexion{
+#connexion, #creer_compte{
     grid-column: 1;
     grid-row:1;
     display:flex; 
@@ -45,8 +45,27 @@ a{
     grid-row:1;
     background-color: #355b36;
 }
+
+#entete_wall_of_fame{
+    text-decoration: underline;
+    font-weight: bold;
+
+}
+
 #wall_of_fame h2{
     text-align: center;
+}
+
+#wall_of_fame ul{
+    display : flex; 
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#wall_of_fame li, #entete_wall_of_fame{
+    display: flex; 
+    flex-direction: row;
+    justify-content: space-around;
 }
 
 #logo{
