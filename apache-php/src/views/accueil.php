@@ -24,7 +24,7 @@
         <div id='wall_of_fame'>
             <h2>WALL OF FAME</h2>
             <ol id='classement'>
-                <li v-for='score in wall_of_fame'><p>{{score[0]}}</p><p>{{score[1]}}</p></li>
+                <li v-for='partie in wall_of_fame'><p>{{partie['pseudo']}}</p><p>{{partie['score']}}</p></li>
             </ol>
         </div>
     </main>
