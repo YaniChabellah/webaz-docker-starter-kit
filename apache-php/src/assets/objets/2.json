@@ -1,11 +1,11 @@
 {
     "id":2, 
-    "suivant":[4],
+    "suivant":[5],
     "type":"bloque" ,
     "nom":"Nom", 
-    "indice":"Cet indice est cool", 
-    "icon":"assets/image/test.jpg",
-    "coordonnees":[48,5],
+    "indice":"Le prochain jus est un vin sucré connu pour ses terrasses du sud", 
+    "icon":"assets/image/banyuls.jpg",
+    "coordonnees":[3.1304166667, 42.4803888889],
     "min_zoom":0, 
     "idBloque":3,
     "fin" : false

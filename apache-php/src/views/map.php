@@ -30,7 +30,7 @@
         <div id='inventaire'>
             <h2>Inventaire</h2>
             <ul id="inventaire">
-                <li v-for='item in inventaire'><img v-bind:src="item.urlIcon"></li>
+                <li v-for='item in inventaire'><img v-bind:src="item.urlIcon" width="183" height="173"></li>
             </ul>
         </div>
     </div>

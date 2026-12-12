@@ -49,19 +49,19 @@ BEGIN;
 INSERT INTO objets
     (id, suivant, type, nom, indice, icon, coordonnees, min_zoom, code, id_bloque, fin)
 VALUES
-    (1, ARRAY[2], 'simple', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg',
-     ST_SetSRID(ST_MakePoint(5, 48), 4326), 0, NULL, NULL, FALSE),
+    (1, ARRAY[2], 'simple', 'Nom', 'Ce jus est l un des plus prétigieux de la Bourgogne-Franche-Comté', 'assets/image/Romanee-conti.png',
+     ST_SetSRID(ST_MakePoint(4.9551666667, 47.1617222222), 4326), 0, NULL, NULL, FALSE),
  
-    (2, ARRAY[4], 'bloque', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg',
-     ST_SetSRID(ST_MakePoint(5, 48), 4326), 0, NULL, 3, FALSE),
+    (2, ARRAY[4], 'simple', 'Nom', 'Ce jus sucré est connu pour ses terrasses ensoleillés du Sud de la France', 'assets/image/banyuls.jpg',
+     ST_SetSRID(ST_MakePoint(3.1304166667, 42.4803888889), 4326), 0, NULL, 3, FALSE),
  
-    (3, NULL, 'simple', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg',
+    (3, NULL, 'bloque', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg',
      ST_SetSRID(ST_MakePoint(5, 48), 4326), 0, '1234', NULL, FALSE),
  
-    (4, NULL, 'bloqueParCode', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg',
-     ST_SetSRID(ST_MakePoint(5, 48), 4326), 0, '1234', 5, TRUE),
+    (4, NULL, 'bloqueParCode', 'Nom', 'Cet indice est cool', 'assets/image/icon.png',
+     ST_SetSRID(ST_MakePoint(5, 48), 4326), 0, '1982', 5, TRUE),
  
-    (5, NULL, 'code', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg',
-     ST_SetSRID(ST_MakePoint(5, 48), 4326), 0, '1234', 5, FALSE);
+    (5, NULL, 'code', 'Nom', 'On va avoir besoin de l aide du fameux Marcel pour pouvoir ouvrir le prochain jus ', 'assets/image/Chouffe.png',
+     ST_SetSRID(ST_MakePoint(5.7456666667, 50.1508333333), 4326), 0, '1982', 5, FALSE);
  
 COMMIT;
