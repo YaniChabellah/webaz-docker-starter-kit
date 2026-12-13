@@ -40,7 +40,8 @@ class Objets{
         this.marker = this.marker = L.geoJSON(this.coordonnees, {  
             pointToLayer: (feature, latlng) => L.marker(latlng, { icon: this.icon })
         });        
-        objetsLayer.addLayer(this.marker); 
+        //objetsLayer.addLayer(this.marker); 
+        this.gererZoom();
         this.marker.on("click",()=>this.onClick()); 
         objets.push(this);
         console.log("Marker placé");
@@ -71,6 +72,13 @@ class Objets{
         this.supLObjet();
         this.callNext(); 
         console.log("Nouvel objet cree");
+    }
+    gererZoom() {
+        if (map.getZoom() >= this.min_zoom) {
+            objetsLayer.addLayer(this.marker);
+        }else {
+            objetsLayer.removeLayer(this.marker);
+        }
     }
 }
 
@@ -109,6 +117,9 @@ class ObjetBloque extends Objets{
             this.bloqueurAfficher=true; 
             createObjetById(this.id_bloque);
         }
+        else{
+            alert("Vous devez d'abord trouver l'objet ... Suivez les indices.")
+        }
     }
 }
 
@@ -120,7 +131,7 @@ class ObjetBloqueParCode extends ObjetBloque{
     onClick(){
         if(this.peutEtreDebloquer()){
             var rep = prompt("Rensigner le code pour debloquer cet item :"); 
-            if(rep==this.code){
+            if(rep===this.code){
                 super.onClick();
             }else{
                 alert("Code incorrect ...");

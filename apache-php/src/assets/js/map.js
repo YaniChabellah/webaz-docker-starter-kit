@@ -6,7 +6,9 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
+
 var objetsLayer = L.layerGroup().addTo(map);
+
 
 var heat_map = L.tileLayer.wms('http://localhost:8080/geoserver/wms', {
     layers: 'objets', 
@@ -25,6 +27,13 @@ function commencer(){
         });
     });
 }
+
+map.on("zoomend", () => {
+    objets.forEach(objet => {
+        objet.gererZoom();
+    });
+});
+
 
 aTricher=false;
 //Gestion de la pages
