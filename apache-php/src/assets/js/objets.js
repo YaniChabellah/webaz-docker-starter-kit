@@ -120,7 +120,7 @@ class ObjetBloqueParCode extends ObjetBloque{
     onClick(){
         if(this.peutEtreDebloquer()){
             var rep = prompt("Rensigner le code pour debloquer cet item :"); 
-            if(rep===this.code){
+            if(rep==this.code){
                 super.onClick();
             }else{
                 alert("Code incorrect ...");

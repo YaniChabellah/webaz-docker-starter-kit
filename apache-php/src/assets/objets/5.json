@@ -4,10 +4,10 @@
     "type":"code" ,
     "nom":"Nom", 
     "indice":"Cet indice est cool", 
-    "icon":"assets/image/test.jpg",
-    "coordonnees":[48,5],
+    "icon":"assets/image/Chouffe.png",
+    "coordonnees":[5.7456666667, 50.1508333333],
     "min_zoom":0, 
-    "code":"1234", 
+    "code":"1982", 
     "idBloque":5,
     "fin" : false
 }
