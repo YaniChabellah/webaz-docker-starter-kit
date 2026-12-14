@@ -34,7 +34,7 @@ class Objets{
         this.fin = description['fin'];
         this.icon = L.icon({
             iconUrl:this.urlIcon, 
-            iconSize: [38, 38]
+            iconSize: [60, 60]
         });
         //Il faut aussi faire l'ajout de l'objet à la couche objet
         this.marker = this.marker = L.geoJSON(this.coordonnees, {  

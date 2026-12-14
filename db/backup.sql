@@ -218,11 +218,11 @@ ALTER TABLE ONLY public.points ALTER COLUMN id SET DEFAULT nextval('public.point
 -- Data for Name: objets; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.objets VALUES (1, '{2}', 'simple', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg', '0101000020E610000000000000000014400000000000004840', 0, NULL, NULL, false);
-INSERT INTO public.objets VALUES (2, '{4}', 'bloque', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg', '0101000020E610000000000000000014400000000000004840', 0, NULL, 3, false);
-INSERT INTO public.objets VALUES (3, NULL, 'simple', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg', '0101000020E610000000000000000014400000000000004840', 0, '1234', NULL, false);
-INSERT INTO public.objets VALUES (4, NULL, 'bloqueParCode', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg', '0101000020E610000000000000000014400000000000004840', 0, '1234', 5, true);
-INSERT INTO public.objets VALUES (5, NULL, 'code', 'Nom', 'Cet indice est cool', 'assets/image/test.jpg', '0101000020E610000000000000000014400000000000004840', 0, '1234', 5, false);
+INSERT INTO public.objets VALUES (4, NULL, 'bloqueParCode', 'Nom', 'Nous sommes insatiables! On se dirige pour aller pilier la fameuse réserve de jus locale!', 'assets/image/coffre.jpg', '0101000020E6100000E5AA7E90A1B2044072C787CFB06B4840', 16, '1982', 5, true);
+INSERT INTO public.objets VALUES (1, '{2}', 'simple', 'Nom', 'Ce jus est l un des plus prétigieux de la Bourgogne-Franche-Comté', 'assets/image/Romanee-conti.png', '0101000020E6100000C6D2EE3517D2134056B15350B3944740', 11, NULL, NULL, false);
+INSERT INTO public.objets VALUES (2, '{4}', 'bloque', 'Nom', 'Ce jus sucré est connu pour ses terrasses ensoleillés du Sud de la France', 'assets/image/banyuls.jpg', '0101000020E61000007FA3B2E4170B0940F99713627D3D4540', 11, NULL, 3, false);
+INSERT INTO public.objets VALUES (3, NULL, 'simple', 'Nom', 'Il nous faut bien un outil magique pour ouvrir ces bouteilles, pourquoi pas les sabrer avec excalibur? ', 'assets/image/excalibur.jpg', '0101000020E610000063EC8497E0340640931CB0ABC96F4840', 13, NULL, 3, false);
+INSERT INTO public.objets VALUES (5, NULL, 'code', 'Nom', 'On va avoir besoin de l aide du légendaire nain Marcel pour pouvoir ouvrir la réserve de jus', 'assets/image/Chouffe.png', '0101000020E61000007CC6EC0A90FB1640C8D5B4814E134940', 11, '1982', 5, false);
 
 
 --
@@ -257,6 +257,7 @@ INSERT INTO public.points VALUES (3, 'Marseille', '0101000020E6100000423EE8D9AC7
 INSERT INTO public.users VALUES ('Yani', 'mdp54');
 INSERT INTO public.users VALUES ('Nohann', 'Valpom');
 INSERT INTO public.users VALUES ('Yann', 'mdp54');
+INSERT INTO public.users VALUES ('jsp', 'jsp2');
 
 
 --
