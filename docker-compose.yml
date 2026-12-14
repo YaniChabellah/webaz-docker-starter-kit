@@ -16,8 +16,8 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: mydb
     volumes:
-      - pg_data:/var/lib/postgresql/data
-      - ./db/init.sql:/docker-entrypoint-initdb.d/backup.sql
+      - ./db/15-reset.sql:/docker-entrypoint-initdb.d/15-reset.sql
+      - ./db/backup.sql:/docker-entrypoint-initdb.d/20-backup.sql
 
   pgadmin:
     image: dpage/pgadmin4

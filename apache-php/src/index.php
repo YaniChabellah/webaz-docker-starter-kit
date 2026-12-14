@@ -6,6 +6,8 @@ session_start();
 require_once 'flight/Flight.php';
 require_once 'bdd.php';
 
+//Gestion des pages
+
 Flight::route('/', function() {
     if (isset($_SESSION['pseudo'])){
         Flight::render('accueil');
@@ -22,6 +24,12 @@ Flight::route('/map', function(){
     }
     
 });
+
+Flight::route('GET /creer_compte',function(){
+    Flight::render('creer_compte');
+});
+
+//Gestion des comptes
 
 Flight::route('POST /connexion', function () {
     $link = Flight::get('db'); 
@@ -45,6 +53,22 @@ Flight::route('/deconnexion', function(){
     header("Location: http://localhost:1234");
     exit;
 });
+
+Flight::route('POST /creer_compte', function(){
+    $pseudo = $_POST["pseudo"]; 
+    $mdp = $_POST["mdp"]; 
+    $link = Flight::get('db');
+    $query = pg_query_params($link ,"SELECT * FROM users WHERE pseudo=$1",[ $pseudo]);
+    $results = pg_fetch_all($query);
+    if(sizeof($results)===0){
+        pg_query_params($link ,"INSERT INTO users (pseudo, mdp) VALUES($1, $2)",[$pseudo,$mdp]);
+        Flight::json(true);
+    }else{
+        Flight::json(false);
+    }
+});
+
+//Gestion des objets
 
 Flight::route('GET /objets', function(){
     if(isset($_GET['id'])){
@@ -74,6 +98,14 @@ Flight::route('GET /objets', function(){
         unset($objet);
         Flight::json($results);
     }
+});
+
+//wall of fame
+Flight::route("/wall_of_fame", function(){
+    $link = Flight::get('db'); 
+    $query = pg_query_params($link,"SELECT * FROM parties ORDER BY score DESC LIMIT 10",[]);
+    $results = pg_fetch_all($query); 
+    Flight::json($results);
 });
 
 
