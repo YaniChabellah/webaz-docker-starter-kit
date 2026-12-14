@@ -33,7 +33,7 @@ header{
     background:#285f2a;
     display: grid; 
     grid-template-columns: 1fr;
-    grid-template-rows : minmax(0, 1fr) minmax(0,10fr) minmax(0,10fr); 
+    grid-template-rows : minmax(0, 1fr) minmax(0,auto) minmax(0,10fr); 
 }
 #form_triche{
     color: white;
@@ -55,8 +55,9 @@ header{
 }
 
 #inventaire{
-    grid-column: 1; 
-    grid-row:3; 
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
     margin : 10px; 
     border : solid #3B903F 3px;
     background:rgb(255, 243, 211);

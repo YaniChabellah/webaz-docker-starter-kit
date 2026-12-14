@@ -13,7 +13,7 @@
     <entry key="database">mydb</entry>
     <entry key="schema">public</entry>
     <entry key="user">postgres</entry>
-    <entry key="passwd">crypt2:zrlD8//2OdioCf9l6LfwtYDI0mjfs8fC/k1vYPHbqlk=</entry>
+    <entry key="passwd">postgres</entry>
     <entry key="namespace">triche</entry>
     <entry key="Expose primary keys">false</entry>
     <entry key="max connections">10</entry>
