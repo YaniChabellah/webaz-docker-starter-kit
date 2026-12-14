@@ -1,9 +1,9 @@
 <layer>
   <name>objets</name>
-  <id>LayerInfoImpl-49bc33c4:1a26517ceee:-7fef</id>
+  <id>FeatureTypeInfoImpl-49bc33c4:1a26517ceee:-7ff0</id>
   <type>VECTOR</type>
   <defaultStyle>
-    <id>StyleInfoImpl-49bc33c4:1a26517ceee:-7fe7</id>
+    <id>StyleInfoImpl-49bc33c4:1a26517ceee:-7fec</id>
   </defaultStyle>
   <styles class="linked-hash-set">
     <style>
@@ -18,5 +18,5 @@
     <logoHeight>0</logoHeight>
   </attribution>
   <dateCreated>2026-12-11 16:21:21.304 UTC</dateCreated>
-  <dateModified>2026-12-11 16:48:33.226 UTC</dateModified>
+  <dateModified>2026-12-14 14:32:27.939 UTC</dateModified>
 </layer>
